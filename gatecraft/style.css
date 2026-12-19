@@ -1,0 +1,53 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101217;--pane:#181b22;--line:#2d333d;--ink:#edf1f7;--dim:#a2adbe;--hi:#76f0bc;--lo:#8797b0;--gold:#ffce82;--mono:Consolas,monospace}
+body{margin:0;background:var(--bg);font:14px "Segoe UI",sans-serif;color:var(--ink)}
+header,.bar,.cap,h1,.row{display:flex;align-items:center;gap:10px}
+header{padding:14px 24px;border-bottom:1px solid var(--line);background:var(--pane)}
+h1{font-size:21px;letter-spacing:-.8px;margin:0}h1 svg{width:33px;color:var(--hi)}
+.crumb,#saved,.cap,.bar label{color:var(--dim);font-size:13px}
+#saved{margin-right:10px;font:12px var(--mono)}
+.push{margin-left:auto}
+button,select{font:600 13px "Segoe UI",sans-serif;color:inherit;border:1px solid #363d4b;background:#222631;border-radius:7px;cursor:pointer;padding:8px 13px}
+button:hover:enabled,select:hover{background:#303543;border-color:#596272}
+button:disabled{opacity:.4;cursor:default}
+button.active,#run,#run:hover{background:var(--hi);color:#10211d;border-color:transparent}
+#run{min-width:88px}
+#undo,#redo{font:20px/18px sans-serif;padding:8px 11px}
+select{padding:6px 5px;margin:0 4px}
+.bar label{border-left:1px solid var(--line);padding-left:18px;margin-left:6px}
+#tick{font:13px var(--mono);color:var(--hi);margin-left:12px}
+main{display:grid;grid-template-columns:202px minmax(0,1fr);max-width:1640px;margin:auto}
+aside{padding:21px 16px;background:#15181f;border-right:1px solid var(--line);min-height:calc(100dvh - 65px)}
+h2{font:600 11px var(--mono);letter-spacing:1.6px;text-transform:uppercase;margin:4px 0 14px;color:var(--dim)}
+#tools,#examples{display:grid;gap:6px}
+#tools{margin-bottom:25px}
+aside button{display:flex;align-items:center;text-align:left;gap:12px;padding:9px 11px}
+aside svg{width:32px;height:22px;color:#b3a4fe}
+aside button:nth-child(-n+3) svg{color:var(--hi)}
+.active svg{color:inherit!important}
+#examples button{background:transparent;border:none;padding:8px;color:#c4cede}
+#examples button:before{content:'◇';color:var(--gold)}
+#clear{margin-top:16px;width:100%;justify-content:center}
+section{padding:16px 21px;display:flex;flex-direction:column;gap:14px;min-width:0}
+#workspace,.scope{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--pane)}
+.cap{padding:12px 18px;gap:18px}
+.cap strong{font-weight:600;font-size:14px;color:var(--ink)}
+.high{color:var(--hi)}
+#pan{background:#0e1117;overflow:auto}
+#board{display:block;width:100%;height:clamp(375px,calc(100dvh - 416px),720px);min-width:780px;user-select:none;touch-action:none}
+#hint{padding:10px 18px;border-top:1px solid var(--line);color:#b8c6da;font:13px/18px var(--mono);min-height:39px}
+#trace{border-top:1px solid var(--line);padding:7px 18px 12px;min-height:120px}
+.row{font:12px var(--mono);height:26px}.row span{width:86px}.row svg{flex:1;height:26px;min-width:0;background:linear-gradient(90deg,#2d323e 1px,transparent 1px) 0 0/8.3333% 100%;border-bottom:1px solid #242832}
+.node{cursor:grab;outline:none}.plate{fill:#1e2430;stroke:#47536a;stroke-width:1.6}
+.node.on .plate{fill:#132b28;stroke:#39896f}
+.node.selected .plate,.node:focus-visible .plate{stroke:var(--gold);stroke-width:2.5}
+.node text{font:600 14px var(--mono);fill:var(--ink);pointer-events:none}
+.pin,.switch,.wire{cursor:pointer;outline:none}
+.pin:hover .contact,.pin:focus-visible .contact,.armed .contact{stroke:var(--gold);stroke-width:4}
+.wire:hover .line,.wire:focus-visible .line{stroke:#ff8d89;stroke-width:5}
+:focus-visible{outline:2px solid var(--gold)}
+@media(max-width:960px){
+main{display:block}aside{min-height:0;display:flex;gap:7px;overflow:auto;padding:10px}aside button{white-space:nowrap}aside h2,#saved,.crumb{display:none}
+#examples,#tools{display:contents}#clear{margin:0}section{padding:10px}.bar,header{flex-wrap:wrap;gap:6px}header{padding:10px}header #load{margin-left:auto}#tick{margin:0}.cap{gap:9px;padding:10px}#counts{display:none}.bar label{padding-left:5px}button{padding:8px}h1{font-size:17px}#board{height:380px}
+}
+@media(pointer:coarse){#board{touch-action:pan-x pan-y}.node,.wire{touch-action:none}}

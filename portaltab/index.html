@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PortalTab • Twin courts</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script src="physics.js" defer></script><script src="portal.js" defer></script></head>
+<body>
+<canvas aria-label="Ball court. Drag in the direction of launch." id="court"></canvas>
+<header>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke-width="3"><ellipse cx="13" cy="18" rx="8" ry="14" stroke="#7cfbff"/><ellipse cx="23" cy="18" rx="8" ry="14" stroke="#ffab75"/></g></svg>
+<h1>PortalTab</h1></div>
+<div id="link"><span id="status" role="status"></span><small id="identity"></small></div>
+</header>
+<main>
+<div id="intro"><p id="eyebrow">TWIN COURTS &nbsp; / &nbsp; 01</p>
+<h2 id="title">Open a second court</h2>
+<p id="help">Place two windows side by side to connect their edges.</p>
+<button id="open">Open peer window &nbsp; ↗</button></div>
+<div id="transit" hidden>Ball in peer court</div>
+</main>
+<footer>
+<div><small>SPEED</small><strong id="speed">0 px/s</strong></div>
+<div><small>TRANSFERS</small><strong id="trips">00</strong></div>
+<p id="tip">Drag anywhere to launch</p>
+<button id="reset">↺ &nbsp; Reset ball</button>
+</footer>
+</body></html>

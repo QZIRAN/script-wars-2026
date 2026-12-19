@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>CadenceLock • Typing practice</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script src="practice.js" defer></script>
+</head><body>
+<header><h1><svg viewBox="0 0 42 42" width="40" height="40" aria-hidden="true"><circle cx="21" cy="21" r="21" fill="#194d46"/><path d="M9 18v6m6-12v18m6-22v26m6-20v14m6-10v6" fill="none" stroke="#ffde94" stroke-width="3" stroke-linecap="round"/></svg>CadenceLock</h1>
+<span id="storage">Session only</span><button id="clear">Clear all</button></header>
+<main>
+<div class="intro"><div><small>OFFLINE TYPING PRACTICE</small><h2>Find your rhythm</h2></div>
+<p>Use a public practice phrase such as <b>sunny beat</b>.<br>Never enter a password or personal information.</p></div>
+<div class="layout">
+<div class="left">
+<section class="exercise">
+<div class="line"><h3 id="phase">Learn a phrase</h3><span id="step">0 of 3</span></div>
+<div id="steps"><i></i><i></i><i></i></div>
+<p id="instructions">Repeat one phrase three times using a physical keyboard. Only this field listens while focused. Leaving it clears the current take.</p>
+<form autocomplete="off">
+<label for="practice">Public practice phrase</label>
+<div class="field"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" id="practice" placeholder="Press Start to begin" disabled aria-describedby="instructions note"><span id="size">0 / 32</span></div>
+<div class="line"><button id="begin" type="button">Start practice &nbsp; →</button><button type="button" id="reset" hidden>Reset take</button><button type="submit" hidden id="submit">Submit take ↵</button></div>
+</form>
+<p id="note" role="status">4–32 printable English characters. Case matters.</p>
+<output id="result" aria-live="polite" hidden></output>
+</section>
+<section class="visual">
+<div class="line"><h3>Beat intervals</h3><div class="legend"><span>Expected</span><span>Actual</span></div></div>
+<div id="bars" role="img" aria-label="No intervals yet"></div>
+<small id="caption">Each pair represents the gap between two keys.</small>
+</section>
+</div>
+<aside>
+<section class="settings">
+<h3>Match settings</h3>
+<label for="tolerance">Tolerance <output id="percent">25%</output></label>
+<input type="range" id="tolerance" min="0" max="60" value="25">
+<div class="ends"><span>Strict</span><span>Lenient</span></div>
+<p id="threshold"></p>
+<fieldset><legend>Timing mode</legend>
+<label><input type="radio" name="mode" value="strict" checked> Milliseconds</label>
+<label><input type="radio" name="mode" value="relative"> Relative rhythm</label></fieldset>
+</section>
+<section class="local"><h3>Practice profile</h3>
+<p id="privacy">Optional local save stores only average gaps, length and a phrase digest in this browser. Short phrases can be guessed. Use public text only.</p>
+<button id="save" disabled>Save in this browser</button>
+<p id="saved" role="status">No saved profile. No network requests.</p>
+</section>
+<section class="history"><div class="line"><h3>Last five scores</h3><small>SESSION</small></div>
+<ol id="history"></ol><p id="empty">Complete a check to see a score.</p></section>
+</aside>
+</div>
+<footer>Practice only. A match unlocks a demo badge and grants no access to any account.</footer>
+</main>
+</body></html>

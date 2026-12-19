@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#7cfbff;--hot:#ffab75;--dim:#a7b2cf;--mono:Consolas,monospace}
+body{margin:0;background:#0b1022;color:#eff4ff;font:15px "Segoe UI",sans-serif;overflow:hidden;user-select:none}
+#court,main{position:fixed;inset:0;width:100%;height:100%}
+#court{touch-action:none;cursor:crosshair}
+header,footer,.brand{display:flex;align-items:center;gap:12px}
+header,footer{position:fixed;left:clamp(18px,3vw,52px);right:clamp(18px,3vw,52px);pointer-events:none}
+header{top:clamp(16px,4vh,42px);justify-content:space-between}
+h1{font-size:23px;letter-spacing:-1px;margin:0}
+#link{text-align:right}
+#status{font:600 14px var(--mono);color:var(--hot)}
+#status.active{color:var(--mint)}
+small{font:12px/1.5 var(--mono);color:var(--dim);display:block;letter-spacing:1px}
+main{display:grid;place-items:center;text-align:center;pointer-events:none;padding:14px}
+#intro{max-width:490px;text-shadow:0 2px 12px #090f27}
+#eyebrow{font:600 13px var(--mono);letter-spacing:2px;color:var(--mint);margin:0}
+h2{font-size:clamp(26px,4vw,46px);letter-spacing:-.045em;line-height:1.12;margin:14px 0}
+#help{font-size:16px;line-height:1.5;color:#bec9e2;margin:0 auto 24px;max-width:340px}
+button{border-radius:9px;pointer-events:auto;cursor:pointer;font:600 14px "Segoe UI",sans-serif;padding:12px 18px;border:1px solid #4e5876;color:inherit;background:#192241}
+button:hover{filter:brightness(1.2)}
+#open{background:var(--mint);border:none;color:#091125}
+footer{bottom:clamp(16px,4vh,42px);gap:clamp(12px,3vw,50px)}
+strong{font:600 19px/1.45 var(--mono)}
+#tip{margin-left:auto;color:#b5bfd9;font:14px var(--mono)}
+#transit{font:14px var(--mono);color:var(--mint);letter-spacing:1px}
+#reset{margin-left:auto}#tip+#reset{margin-left:0}
+@media(max-width:740px){#tip{display:none}#tip+#reset{margin-left:auto}h1{font-size:19px}.brand{gap:5px}strong{font-size:16px}#status{font-size:12px}small{font-size:10px}button{padding:10px 12px}}
+@media(max-width:400px){#identity{letter-spacing:0}.brand svg{width:25px}#reset{font-size:12px}#help{font-size:14px}}
+@media(max-height:430px){#eyebrow,small{display:none}#help{margin-bottom:10px;font-size:13px}h2{margin:7px}header{top:7px}footer{bottom:7px}}

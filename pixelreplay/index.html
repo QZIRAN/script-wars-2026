@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelReplay • Sprite studio</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script src="studio.js" defer></script>
+</head>
+<body>
+<header><h1><svg viewBox="0 0 32 32" width="38" height="38" aria-hidden="true"><path fill="#633fd3" d="M0 4h4V0h24v4h4v24h-4v4H4v-4H0Z"/><path fill="#fff" d="M9 8h5v4h6v4h5v3h-5v3h-6v3H9Z"/></svg>PixelReplay</h1>
+<span id="saved" class="push">Ready</span><button id="export">↓ &nbsp; Export PNG</button></header>
+<main>
+<section class="studio">
+<div class="topbar"><h2>Canvas <small>16 × 16</small></h2>
+<button id="undo" class="push" title="Undo (Ctrl Z)">↶ Undo</button><button id="redo" title="Redo (Ctrl Y)">↷ Redo</button>
+</div>
+<div id="board"><div id="grid" role="grid" aria-label="Pixel canvas. Arrow keys move. Space paints."></div></div>
+<div class="bottom"><span id="position">X — &nbsp; Y —</span><span id="count" class="push">0 pixels</span><label><input checked id="lines" type="checkbox"> Grid</label></div>
+</section>
+<aside>
+<section id="kit"><h2>Tools</h2>
+<div class="tools">
+<button id="pen" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 15L16 3l5 5L9 20l-6 1z M13 6l5 5M4 15l5 5"/></svg>Pencil</button>
+<button id="eraser"><svg viewBox="0 0 24 24"><path d="M3 14L14 3l7 7-10 11H9z M8 9l8 7M9 21h12"/></svg>Eraser</button>
+<button id="fill"><svg viewBox="0 0 24 24"><path d="M2 12l9-9 9 9-9 9z M5 2l8 8M2 12h18M21 16q-4 5 0 5t0-5z"/></svg>Fill</button>
+</div>
+<h2>Palette</h2><div id="palette"></div>
+<label class="custom"><input id="custom" type="color" value="#633fd3">Custom color <output id="hex" class="push"></output></label>
+</section>
+<section id="player">
+<h2>Replay <small id="strokes" class="push"></small></h2>
+<div class="track"><div id="progress"></div></div>
+<div class="buttons"><button id="replay">▶ &nbsp; Replay</button>
+<select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+<p role="status" id="status">Paint a stroke or try the sample.</p>
+</section>
+<section class="demo"><div id="sprite" aria-hidden="true"></div>
+<div><b>Orbit cat</b><button id="sample">Load sample ↗</button></div>
+<button id="clear" class="push">Clear board</button></section>
+</aside>
+</main>
+</body></html>

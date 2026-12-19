@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LogStream • Live inspector</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css"><script src="generator.js" defer></script><script src="app.js" defer></script></head>
+<body>
+<header>
+<svg width="35" height="35" viewBox="0 0 35 35" aria-hidden="true"><rect width="35" height="35" rx="8" fill="#def778"/><path d="M7 11l7 6-7 6m11-1h10" stroke="#171a16" fill="none" stroke-width="3"/></svg>
+<h1>LogStream</h1><div id="source">/ &nbsp; Cluster 01 &nbsp; / &nbsp; Local simulation</div>
+<span class="push" id="state">● LIVE</span><button id="pause">Ⅱ &nbsp; Pause stream</button>
+</header>
+<main>
+<section class="stats" aria-label="Stream metrics">
+<div>Total logs <strong id="total"></strong></div>
+<div>Filtered <strong id="filtered"></strong></div>
+<div>DOM nodes <strong><span id="active"></span><small> / 60</small></strong></div>
+<div id="pulse">Error rate <small> · 60s</small><strong id="rate"></strong><canvas width="380" height="90" id="spark" aria-label="Error rate over last 60 seconds"></canvas></div>
+</section>
+<div class="tools">
+<div id="levels" role="group" aria-label="Log level"></div>
+<div class="search push">
+<svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input id="query" type="search" aria-label="Search logs" placeholder="Find in logs  /" maxlength="160" autocomplete="off" spellcheck="false">
+<output id="matches"></output>
+<button id="prev" title="Previous match (Shift + Enter)" aria-label="Previous match">↑</button>
+<button id="next" title="Next match (Enter)" aria-label="Next match">↓</button>
+</div></div>
+<section class="terminal" aria-label="Logs">
+<div class="cols"><span>LINE</span><span>TIME · UTC</span><span>LEVEL</span><span>SERVICE</span><span>MESSAGE</span></div>
+<div id="view" tabindex="0" aria-label="Scrollable logs">
+<div id="spacer"><div id="pool"></div></div></div>
+<div id="empty" hidden>No events at this level</div>
+<footer><span id="follow"></span><button id="latest" hidden>↓ Jump to latest</button><span class="push" id="pos"></span><span id="speed">25 logs/s</span></footer>
+</section>
+</main>
+<dialog id="detail"><form method="dialog"><button class="push">Close ×</button></form><h2>Log detail</h2><pre></pre></dialog>
+</body></html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GateCraft • Logic workbench</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="bench.js"></script>
+</head><body>
+<header><h1><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="M5 23h7V12h12v11h7" fill="none" stroke="#12161a" stroke-width="3"/></svg>GateCraft</h1>
+<span class="crumb">/ &nbsp; Logic workbench</span>
+<div class="push" id="saved">Local workspace</div>
+<button id="load">↑ &nbsp;Import</button><input type="file" hidden id="file" accept=".json,application/json"><button id="save">↓ &nbsp;Export JSON</button>
+</header>
+<main>
+<aside><h2>Components</h2><div id="tools"></div>
+<h2>Examples</h2><div id="examples"></div>
+<button id="clear">＋ &nbsp; Blank board</button>
+</aside>
+<section>
+<div class="bar">
+<button id="run"></button><button id="step" title="Pause and advance one tick">▷| &nbsp;Step</button>
+<label>Speed <select id="speed" aria-label="Tick speed"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option><option>32</option></select> Hz</label>
+<output id="tick"></output>
+<button class="push" id="undo" title="Undo edit (Ctrl Z)" aria-label="Undo">↶</button>
+<button id="redo" title="Redo edit (Ctrl Y)" aria-label="Redo">↷</button>
+<button id="del">Delete</button>
+</div>
+<div id="workspace">
+<div class="cap"><strong id="name"></strong><span id="counts"></span><span class="push high">● 1 High</span><span>○ 0 Low</span></div>
+<div id="pan">
+<svg id="board" viewBox="0 0 1000 480" aria-label="Circuit grid" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="dots" width="20" height="20" x="-10" y="-10" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.2" fill="#303743"/></pattern></defs>
+<rect width="1000" height="480" fill="url(#dots)"/>
+<g id="links"></g><path id="guide" fill="none" stroke="#ffce82" stroke-width="2" stroke-dasharray="5 5" pointer-events="none"/><g id="nodes"></g>
+</svg></div>
+<div id="hint" role="status"></div>
+</div>
+<div class="scope">
+<div class="cap"><strong>Timing diagram</strong><span class="push" id="range">48 ticks</span></div>
+<div id="trace"></div>
+</div>
+</section></main>
+</body></html>
